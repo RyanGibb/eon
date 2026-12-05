@@ -82,7 +82,8 @@ in
   config = lib.mkIf cfg.enable {
     systemd.services.eon = {
       description = "eon";
-      after = [ "network.target" ];
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
 
       serviceConfig = {

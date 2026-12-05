@@ -176,8 +176,13 @@ in
           "network-online.target"
           "eon.service"
         ];
+        # eon.service counts as started before capd listens, and online can precede a usable route
+        startLimitIntervalSec = 600;
+        startLimitBurst = 5;
 
         serviceConfig = {
+          Restart = "on-failure";
+          RestartSec = "1min";
           User = "acme-eon";
           Group = cert.group;
           UMask = "0022";
